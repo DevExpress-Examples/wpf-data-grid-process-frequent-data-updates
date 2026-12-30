@@ -18,6 +18,11 @@ namespace RefreshDataExample
             refreshTimer.Tick += RefreshTimer_Tick;
             refreshTimer.Start();
         }
+        protected override void OnDetaching() {
+            refreshTimer.Stop();
+            refreshTimer.Tick -= RefreshTimer_Tick;
+            base.OnDetaching();
+        }
 
         private void RefreshTimer_Tick(object sender, EventArgs e) {
             AssociatedObject.RefreshData();

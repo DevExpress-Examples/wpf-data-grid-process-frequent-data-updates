@@ -11,12 +11,13 @@ This example demonstrates three different techniques to handle frequent updates 
 
 ## ChunkAndOptSummariesExample
 
-Use the [ChunkList](https://docs.devexpress.com/WPF/DevExpress.Xpf.ChunkList.ChunkList-1) collection and [optimized summaries](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.GridControl.OptimizeSummaryCalculation) to improve the speed of individual updates.
+Use the [ChunkList](https://docs.devexpress.com/WPF/DevExpress.Xpf.ChunkList.ChunkList-1) collection and [optimized summaries](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.GridControl.OptimizeSummaryCalculation) to improve the speed of individual updates. The `Device` data class implements the [IChunkListObject](https://docs.devexpress.com/WPF/DevExpress.Xpf.ChunkList.IChunkListObject) interface so that the `ChunkList` can quickly locate items.
 
 ### Files to Review
 
 * [MainWindow.xaml](./CS/ChunkAndOptSummariesExample/MainWindow.xaml) (VB: [MainWindow.xaml](./VB/ChunkAndOptSummariesExample/MainWindow.xaml))
 * [ChunkAndOptSummariesViewModel.cs](./CS/ChunkAndOptSummariesExample/ViewModel/ChunkAndOptSummariesViewModel.cs) (VB: [ChunkAndOptSummariesViewModel.vb](./VB/ChunkAndOptSummariesExample/ViewModel/ChunkAndOptSummariesViewModel.vb))
+* [Model.cs](./CS/ChunkAndOptSummariesExample/ViewModel/Model.cs) (VB: [Model.vb](./VB/ChunkAndOptSummariesExample/ViewModel/Model.vb))
 
 ### Documentation
 

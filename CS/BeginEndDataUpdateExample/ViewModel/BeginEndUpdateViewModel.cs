@@ -21,8 +21,12 @@ namespace BeginEndDataUpdateExample
         }
         protected override void UpdateData(object sender, EventArgs e) {
             GridUpdateService.BeginDataUpdate();
-            UpdateDataCore();
-            GridUpdateService.EndDataUpdate();
+            try {
+                UpdateDataCore();
+            }
+            finally {
+                GridUpdateService.EndDataUpdate();
+            }
         }
     }
 }

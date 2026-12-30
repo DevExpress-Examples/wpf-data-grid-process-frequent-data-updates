@@ -38,12 +38,6 @@ namespace DataUpdatesExample
         protected virtual void ConfigureSettings() {
 
         }
-        void OnUseChunkListChanged() {
-            updateTimer.Stop();
-            GenerateData();
-            updateTimer.Start();
-        }
-
         void SetUpdateTimer() {
             updateTimer.Interval = new TimeSpan(0, 0, 0, 0, 1000);
             updateTimer.Tick += UpdateData;
@@ -70,7 +64,7 @@ namespace DataUpdatesExample
         }
         void ModifyDataItemsCore() {
             for (int i = 0; i < rowUpdatesPerSecond; i++) {
-                Devices[rnd.Next(0, Devices.Count - 1)].SetRandomSensorValues(setAllRowValuesOnUpdate);
+                Devices[rnd.Next(0, Devices.Count)].SetRandomSensorValues(setAllRowValuesOnUpdate);
             }
         }
         void GenerateData() {

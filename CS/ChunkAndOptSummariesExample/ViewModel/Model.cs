@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DevExpress.Xpf.ChunkList;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DataUpdatesExample
 {
-    public class Device : INotifyPropertyChanged, INotifyPropertyChanging
+    public class Device : INotifyPropertyChanged, INotifyPropertyChanging, IChunkListObject
     {
         string name;
         string group;
@@ -346,6 +347,9 @@ namespace DataUpdatesExample
         }
 
 
+        // Stores the item's chunk so that ChunkList does not need to search for it.
+        object IChunkListObject.ChunkObject { get; set; }
+
         protected void RaisePropertyChanged(string propertyName) {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -381,6 +385,7 @@ namespace DataUpdatesExample
                 Sensor21 = rnd.Next(100, 1000);
                 Sensor22 = rnd.Next(100, 1000);
                 Sensor23 = rnd.Next(100, 1000);
+                Sensor24 = rnd.Next(100, 1000);
                 Sensor25 = rnd.Next(100, 1000);
                 Sensor26 = rnd.Next(100, 1000);
                 Sensor27 = rnd.Next(100, 1000);
