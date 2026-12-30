@@ -1,10 +1,11 @@
+Imports DevExpress.Xpf.ChunkList
 Imports System
 Imports System.ComponentModel
 
 Namespace DataUpdatesExample
 
     Public Class Device
-        Implements INotifyPropertyChanged, INotifyPropertyChanging
+        Implements INotifyPropertyChanged, INotifyPropertyChanging, IChunkListObject
 
         Private nameField As String
 
@@ -410,6 +411,9 @@ Namespace DataUpdatesExample
             End Set
         End Property
 
+        ' Stores the item's chunk so that ChunkList does not need to search for it.
+        Private Property ChunkObject As Object Implements IChunkListObject.ChunkObject
+
         Protected Sub RaisePropertyChanged(ByVal propertyName As String)
             RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(propertyName))
         End Sub
@@ -447,6 +451,7 @@ Namespace DataUpdatesExample
                 Sensor21 = rnd.Next(100, 1000)
                 Sensor22 = rnd.Next(100, 1000)
                 Sensor23 = rnd.Next(100, 1000)
+                Sensor24 = rnd.Next(100, 1000)
                 Sensor25 = rnd.Next(100, 1000)
                 Sensor26 = rnd.Next(100, 1000)
                 Sensor27 = rnd.Next(100, 1000)

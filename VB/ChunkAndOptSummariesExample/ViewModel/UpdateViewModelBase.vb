@@ -44,12 +44,6 @@ Namespace DataUpdatesExample
         Protected Overridable Sub ConfigureSettings()
         End Sub
 
-        Private Sub OnUseChunkListChanged()
-            updateTimer.Stop()
-            GenerateData()
-            updateTimer.Start()
-        End Sub
-
         Private Sub SetUpdateTimer()
             updateTimer.Interval = New TimeSpan(0, 0, 0, 0, 1000)
             AddHandler updateTimer.Tick, AddressOf UpdateData
@@ -80,7 +74,7 @@ Namespace DataUpdatesExample
 
         Private Sub ModifyDataItemsCore()
             For i As Integer = 0 To rowUpdatesPerSecond - 1
-                Devices(rnd.Next(0, Devices.Count - 1)).SetRandomSensorValues(setAllRowValuesOnUpdate)
+                Devices(rnd.Next(0, Devices.Count)).SetRandomSensorValues(setAllRowValuesOnUpdate)
             Next
         End Sub
 

@@ -17,6 +17,12 @@ Namespace RefreshDataExample
             refreshTimer.Start()
         End Sub
 
+        Protected Overrides Sub OnDetaching()
+            refreshTimer.Stop()
+            RemoveHandler refreshTimer.Tick, AddressOf RefreshTimer_Tick
+            MyBase.OnDetaching()
+        End Sub
+
         Private Sub RefreshTimer_Tick(ByVal sender As Object, ByVal e As EventArgs)
             AssociatedObject.RefreshData()
         End Sub

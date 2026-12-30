@@ -22,8 +22,11 @@ Namespace BeginEndDataUpdateExample
 
         Protected Overrides Sub UpdateData(ByVal sender As Object, ByVal e As EventArgs)
             GridUpdateService.BeginDataUpdate()
-            UpdateDataCore()
-            GridUpdateService.EndDataUpdate()
+            Try
+                UpdateDataCore()
+            Finally
+                GridUpdateService.EndDataUpdate()
+            End Try
         End Sub
     End Class
 End Namespace
